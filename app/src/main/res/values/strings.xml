@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ReviPlan</string>
+    <!-- Texte de l'appli sur la home page. -->
+    <string name="titre_home_page">ReviPlan</string>
+    <string name="titre_fav_matiere">Matière favorite</string>
+    <string name="titre_revision_to_come">Mes révisions à venir</string>
+
+
+    <!-- Texte de l'appli sur la detail page. -->
+    <string name="titre_detail_page">Détail de la révision</string>
+    <string name="titre_date_limite">Date limite</string>
+    <string name="titre_duree_estimee">Durée estimée</string>
+    <string name="titre_points_retenir">Points clés a réviser</string>
+
+    <!-- Texte de l'appli sur la create tache page. -->
+    <string name="titre_tache_page">Nouvelle tâche</string>
+    <string name="titre_nouvelle_tache">Titre de la tâche</string>
+    <string name="hint_titre_nouvelle_tache">Ecriture des Tests Unitaires</string>
+    <string name="nom_nouvelle_tache">Matière</string>
+    <string name="hint_nom_nouvelle_tache">Java</string>
+    <string name="date_nouvelle_tache">Date limite</string>
+    <string name="hint_date_nouvelle_tache">28/12/2026</string>
+    <string name="duree_nouvelle_tache">Durée (minutes)</string>
+    <string name="hint_duree_nouvelle_tache">60</string>
+    <string name="description_nouvelle_tache">Description / Notes</string>
+    <string name="hint_description_nouvelle_tache">Revoir JUnit, assertions</string>
+    <string name="erreur_champ_vide">Tous les champs sont requis</string>
+</resources>
