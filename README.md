@@ -38,6 +38,13 @@ MainActivity (liste)
 
 Les trois écrans lisent et enregistrent leurs données avec `RevisionStore`. L'écran principal recharge la liste et la matière favorite chaque fois qu'il redevient visible.
 
+## Design
+
+L'application utilise la bibliothèque [Material 3](https://m3.material.io/) de Google comme base, avec un thème sombre personnalisé.
+
+- **Material 3 :** le thème de base et les boutons, dont le bouton « + ».
+- **Personnalisé :** les couleurs, les cartes, les étiquettes, les champs de saisie et les icônes.
+
 ## Organisation des fichiers
 
 ### Code Java
