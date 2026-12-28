@@ -66,6 +66,31 @@ public class RevisionStoreTest {
     }
 
     @Test
+    public void suppression_retireSeulementLaRevisionChoisie() {
+        new RevisionStore(preferences).supprimer(2);
+
+        RevisionStore relu = new RevisionStore(preferences);
+        assertEquals(4, relu.getRevisions().size());
+        assertNull(relu.getRevision(2));
+    }
+
+    @Test
+    public void suppressionDeTout_neFaitPasRevenirLesExemples() {
+        RevisionStore store = new RevisionStore(preferences);
+        for (Revision revision : store.getRevisions()) {
+            store.supprimer(revision.getId());
+        }
+        assertEquals(0, new RevisionStore(preferences).getRevisions().size());
+    }
+
+    @Test
+    public void suppression_idInconnu_neChangeRien() {
+        RevisionStore store = new RevisionStore(preferences);
+        store.supprimer(999);
+        assertEquals(5, store.getRevisions().size());
+    }
+
+    @Test
     public void matiereFavorite_estRelue() {
         new RevisionStore(preferences).setMatiereFavorite("Java");
         assertEquals("Java", new RevisionStore(preferences).getMatiereFavorite());

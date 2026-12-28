@@ -2,6 +2,7 @@ package com.example.reviplan;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,8 @@ public class MainActivity extends AppCompatActivity {
     private RevisionAdapter adapter;
     private TextView tvMatiereFavorite;
     private TextView tvNombre;
+    private RecyclerView rvRevisions;
+    private View tvListeVide;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,9 +37,10 @@ public class MainActivity extends AppCompatActivity {
         store = new RevisionStore(this);
         tvMatiereFavorite = findViewById(R.id.tvMatiereFavorite);
         tvNombre = findViewById(R.id.tvNombre);
+        tvListeVide = findViewById(R.id.tvListeVide);
 
         adapter = new RevisionAdapter(this::ouvrirDetail);
-        RecyclerView rvRevisions = findViewById(R.id.rvRevisions);
+        rvRevisions = findViewById(R.id.rvRevisions);
         rvRevisions.setAdapter(adapter);
 
         findViewById(R.id.btnAjouter).setOnClickListener(
@@ -50,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
         List<Revision> revisions = store.getRevisions();
         adapter.setRevisions(revisions);
         tvNombre.setText(String.valueOf(revisions.size()));
+        rvRevisions.setVisibility(revisions.isEmpty() ? View.GONE : View.VISIBLE);
+        tvListeVide.setVisibility(revisions.isEmpty() ? View.VISIBLE : View.GONE);
         tvMatiereFavorite.setText(store.getMatiereFavorite());
     }
 

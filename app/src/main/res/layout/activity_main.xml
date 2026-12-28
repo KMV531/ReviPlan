@@ -125,6 +125,19 @@
             android:paddingBottom="92dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_revision" />
+
+        <!-- Remplace la liste quand il n'y a aucune révision. -->
+        <TextView
+            android:id="@+id/tvListeVide"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:paddingBottom="92dp"
+            android:text="@string/liste_vide"
+            android:textColor="@color/texte_secondaire"
+            android:textSize="14.5sp"
+            android:visibility="gone" />
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
