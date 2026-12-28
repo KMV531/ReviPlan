@@ -29,6 +29,13 @@
             android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="@string/titre_detail_page" />
+
+        <ImageButton
+            android:id="@+id/btnSupprimer"
+            style="@style/Widget.ReviPlan.BoutonRetour"
+            android:layout_marginStart="14dp"
+            android:contentDescription="@string/action_supprimer_revision"
+            android:src="@drawable/ic_supprimer" />
     </LinearLayout>
 
     <!-- Le contenu défile, les boutons restent visibles en bas. -->

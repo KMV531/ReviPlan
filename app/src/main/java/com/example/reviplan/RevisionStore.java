@@ -60,8 +60,20 @@ public class RevisionStore {
         }
         Revision nouvelle = new Revision(id, titre, matiere, dateLimite, dureeMinutes, points);
         revisions.add(nouvelle);
-        preferences.edit().putString(CLE_REVISIONS, versJson(revisions)).apply();
+        enregistrer(revisions);
         return nouvelle;
+    }
+
+    /** Supprime la révision. Ne fait rien si l'identifiant est inconnu. */
+    public void supprimer(long id) {
+        List<Revision> revisions = getRevisions();
+        if (revisions.removeIf(revision -> revision.getId() == id)) {
+            enregistrer(revisions);
+        }
+    }
+
+    private void enregistrer(List<Revision> revisions) {
+        preferences.edit().putString(CLE_REVISIONS, versJson(revisions)).apply();
     }
 
     public String getMatiereFavorite() {
@@ -115,7 +127,7 @@ public class RevisionStore {
         }
     }
 
-    /** Révisions affichées tant que l'utilisateur n'a rien ajouté. */
+    /** Révisions affichées tant que l'utilisateur n'a rien ajouté ni supprimé. */
     private static List<Revision> exemples() {
         return new ArrayList<>(Arrays.asList(
                 new Revision(1, "Chapitre 3 - Réseaux & TCP/IP", "Réseaux", "2026-12-20", 45,

@@ -16,9 +16,10 @@ ReviPlan est une application Android, écrite en Java, qui aide à planifier ses
 - Voir ses révisions à venir, triées par date limite.
 - Consulter le détail d'une révision : matière, date limite, durée estimée et points clés.
 - Ajouter une révision avec un formulaire. Tous les champs sont requis.
+- Supprimer une révision, après confirmation.
 - Choisir sa matière favorite, affichée sur l'écran principal.
 
-Au premier lancement, l'application contient cinq révisions d'exemple. Il n'est pas encore possible de modifier, de supprimer ou de marquer une révision comme terminée.
+Au premier lancement, l'application contient cinq révisions d'exemple. Il n'est pas encore possible de modifier une révision ni de la marquer comme terminée.
 
 ## Lancer le projet
 
@@ -54,10 +55,10 @@ Dossier `app/src/main/java/com/example/reviplan/`
 | Fichier                | Rôle                                                                                                                                   |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `MainActivity.java`    | Écran principal : affiche la matière favorite et la liste des révisions, et ouvre les deux autres écrans.                              |
-| `DetailPage.java`      | Écran de détail : affiche la révision choisie et permet de définir sa matière comme favorite.                                          |
+| `DetailPage.java`      | Écran de détail : affiche la révision choisie, permet de définir sa matière comme favorite et de supprimer la révision.                                          |
 | `NewRevision.java`     | Formulaire d'ajout : ouvre le calendrier, vérifie les champs et enregistre la révision. Chaque ligne des notes devient un point clé.   |
 | `Revision.java`        | Représente une révision. Met en forme les dates et transforme les notes en points clés.                                                |
-| `RevisionStore.java`   | Lit et enregistre les révisions (en JSON) et la matière favorite dans les `SharedPreferences`. Contient aussi les révisions d'exemple. |
+| `RevisionStore.java`   | Lit, enregistre et supprime les révisions (en JSON) et la matière favorite dans les `SharedPreferences`. Contient aussi les révisions d'exemple. |
 | `RevisionAdapter.java` | Crée et remplit les cartes de la liste (`RecyclerView`) de l'écran principal.                                                          |
 
 ### Mises en page
@@ -99,6 +100,6 @@ Dossier `app/src/main/res/`
 | Fichier                                          | Rôle                                                                                                    |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `app/src/test/.../RevisionTest.java`             | Vérifie le format des dates et le découpage des notes. S'exécute sur l'ordinateur.                      |
-| `app/src/androidTest/.../RevisionStoreTest.java` | Vérifie l'enregistrement, la relecture et le tri des révisions. Nécessite un émulateur ou un téléphone. |
+| `app/src/androidTest/.../RevisionStoreTest.java` | Vérifie l'enregistrement, la relecture, le tri et la suppression des révisions. Nécessite un émulateur ou un téléphone. |
 
 Pour lancer les tests dans Android Studio : clic droit sur le fichier, puis **Run**.

@@ -13,6 +13,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
 import java.util.Locale;
@@ -44,10 +45,24 @@ public class DetailPage extends AppCompatActivity {
 
         findViewById(R.id.btnRetour).setOnClickListener(v -> finish());
         findViewById(R.id.btnRetourListe).setOnClickListener(v -> finish());
+        findViewById(R.id.btnSupprimer).setOnClickListener(
+                v -> confirmerSuppression(store, revision));
         findViewById(R.id.btnFavorite).setOnClickListener(v -> {
             store.setMatiereFavorite(revision.getMatiere());
             finish();
         });
+    }
+
+    private void confirmerSuppression(RevisionStore store, Revision revision) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.titre_confirmer_suppression)
+                .setMessage(getString(R.string.message_confirmer_suppression, revision.getTitre()))
+                .setNegativeButton(R.string.action_annuler, null)
+                .setPositiveButton(R.string.action_supprimer, (dialogue, bouton) -> {
+                    store.supprimer(revision.getId());
+                    finish();
+                })
+                .show();
     }
 
     private void afficher(Revision revision) {
