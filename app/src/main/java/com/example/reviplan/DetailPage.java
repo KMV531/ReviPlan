@@ -10,6 +10,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class DetailPage extends AppCompatActivity {
 
+    /** Identifiant (long) de la révision à afficher. */
+    public static final String EXTRA_REVISION_ID = "com.example.reviplan.REVISION_ID";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
