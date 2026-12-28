@@ -2,4 +2,30 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Fonds -->
+    <color name="fond">#0B0B0D</color>
+    <color name="surface">#131316</color>
+    <color name="surface_logo">#16161A</color>
+    <color name="tag_fond">#0FFFFFFF</color>
+
+    <!-- Bordures et séparateurs -->
+    <color name="bordure">#0FFFFFFF</color>
+    <color name="bordure_champ">#14FFFFFF</color>
+    <color name="bordure_bouton">#1AFFFFFF</color>
+    <color name="ondulation">#1FFFFFFF</color>
+
+    <!-- Textes -->
+    <color name="texte">#F4F4F5</color>
+    <color name="texte_secondaire">#8E8E98</color>
+    <color name="texte_label">#A0A0AA</color>
+    <color name="texte_tag">#C9C9D1</color>
+    <color name="texte_numero">#6F6F7A</color>
+    <color name="texte_bouton_secondaire">#E4E4E8</color>
+
+    <!-- Accent et erreur -->
+    <color name="accent">#A9B8FF</color>
+    <color name="accent_fond">#1FA9B8FF</color>
+    <color name="accent_bordure">#B3A9B8FF</color>
+    <color name="erreur">#FF8A8A</color>
 </resources>

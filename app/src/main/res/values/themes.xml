@@ -1,9 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ReviPlan" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
+    <!-- L'application est toujours sombre : même base en mode clair et en mode nuit. -->
+    <style name="Base.Theme.ReviPlan" parent="Theme.Material3.Dark.NoActionBar" />
 
-    <style name="Theme.ReviPlan" parent="Base.Theme.ReviPlan" />
+    <style name="Theme.ReviPlan" parent="Base.Theme.ReviPlan">
+        <item name="android:colorBackground">@color/fond</item>
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/fond</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/texte</item>
+        <item name="colorOnSurfaceVariant">@color/texte_secondaire</item>
+        <item name="colorError">@color/erreur</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
 </resources>
