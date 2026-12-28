@@ -46,6 +46,10 @@ L'application utilise la bibliothèque [Material 3](https://m3.material.io/) de 
 - **Material 3 :** le thème de base et les boutons, dont le bouton « + ».
 - **Personnalisé :** les couleurs, les cartes, les étiquettes, les champs de saisie et les icônes.
 
+## Cahier des charges
+
+Le [cahier des charges](docs/Cahier_des_charges_ReviPlan_XTI305.docx) (document Word) présente le problème résolu, le public visé, les fonctionnalités, les écrans et les données de l'application.
+
 ## Organisation des fichiers
 
 ### Code Java
@@ -58,7 +62,7 @@ Dossier `app/src/main/java/com/example/reviplan/`
 | `DetailPage.java`      | Écran de détail : affiche la révision choisie, permet de définir sa matière comme favorite et de supprimer la révision.                                          |
 | `NewRevision.java`     | Formulaire d'ajout : ouvre le calendrier, vérifie les champs et enregistre la révision. Chaque ligne des notes devient un point clé.   |
 | `Revision.java`        | Représente une révision. Met en forme les dates et transforme les notes en points clés.                                                |
-| `RevisionStore.java`   | Lit, enregistre et supprime les révisions (en JSON) et la matière favorite dans les `SharedPreferences`. Contient aussi les révisions d'exemple. |
+| `RevisionStore.java`   | Lit, enregistre et supprime les révisions (en JSON) et la matière favorite dans les `SharedPreferences`. Crée aussi les révisions d'exemple. |
 | `RevisionAdapter.java` | Crée et remplit les cartes de la liste (`RecyclerView`) de l'écran principal.                                                          |
 
 ### Mises en page
@@ -80,7 +84,7 @@ Dossier `app/src/main/res/`
 | Fichier                                          | Rôle                                                    |
 | ------------------------------------------------ | ------------------------------------------------------- |
 | `values/colors.xml`                              | Couleurs de l'application                               |
-| `values/strings.xml`                             | Textes affichés                                         |
+| `values/strings.xml`                             | Tous les textes, y compris les révisions d'exemple |
 | `values/styles.xml`                              | Styles partagés : titres, champs, étiquettes et boutons |
 | `values/themes.xml` et `values-night/themes.xml` | Thème de l'application, toujours sombre                 |
 | `drawable/bg_*.xml`                              | Fonds arrondis des cartes, champs et boutons            |

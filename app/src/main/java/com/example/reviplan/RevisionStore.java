@@ -2,8 +2,11 @@ package com.example.reviplan;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 
+import androidx.annotation.ArrayRes;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -19,16 +22,17 @@ public class RevisionStore {
     private static final String FICHIER = "reviplan";
     private static final String CLE_REVISIONS = "revisions";
     private static final String CLE_FAVORITE = "matiere_favorite";
-    private static final String FAVORITE_PAR_DEFAUT = "Informatique (Réseaux)";
 
+    private final Resources ressources;
     private final SharedPreferences preferences;
 
     public RevisionStore(Context context) {
-        this(context.getSharedPreferences(FICHIER, Context.MODE_PRIVATE));
+        this(context, context.getSharedPreferences(FICHIER, Context.MODE_PRIVATE));
     }
 
     /** Permet aux tests d'utiliser un autre fichier que celui de l'application. */
-    RevisionStore(SharedPreferences preferences) {
+    RevisionStore(Context context, SharedPreferences preferences) {
+        this.ressources = context.getResources();
         this.preferences = preferences;
     }
 
@@ -77,7 +81,8 @@ public class RevisionStore {
     }
 
     public String getMatiereFavorite() {
-        return preferences.getString(CLE_FAVORITE, FAVORITE_PAR_DEFAUT);
+        return preferences.getString(CLE_FAVORITE,
+                ressources.getString(R.string.matiere_favorite_defaut));
     }
 
     public void setMatiereFavorite(String matiere) {
@@ -128,37 +133,24 @@ public class RevisionStore {
     }
 
     /** Révisions affichées tant que l'utilisateur n'a rien ajouté ni supprimé. */
-    private static List<Revision> exemples() {
+    private List<Revision> exemples() {
         return new ArrayList<>(Arrays.asList(
-                new Revision(1, "Chapitre 3 - Réseaux & TCP/IP", "Réseaux", "2026-12-20", 45,
-                        Arrays.asList(
-                                "Modèle OSI vs TCP/IP (4 couches)",
-                                "Adressage IPv4 et masques de sous-réseau",
-                                "Protocoles TCP, UDP, et poignée de main à 3 voies",
-                                "Exercice pratique de routage")),
-                new Revision(2, "POO & Héritage en Java", "Java", "2026-12-22", 60,
-                        Arrays.asList(
-                                "Classes, objets et encapsulation",
-                                "Héritage et mot-clé super",
-                                "Polymorphisme et redéfinition de méthodes",
-                                "Classes abstraites et interfaces")),
-                new Revision(3, "Algèbres de Boole & Matrices", "Mathématiques", "2026-12-24", 90,
-                        Arrays.asList(
-                                "Opérateurs ET, OU, NON et tables de vérité",
-                                "Lois de De Morgan et simplification",
-                                "Produit de matrices",
-                                "Déterminant et matrice inverse")),
-                new Revision(4, "Architecture Android & Activities", "Mobilité", "2026-12-26", 50,
-                        Arrays.asList(
-                                "Cycle de vie d'une Activity",
-                                "Navigation avec les Intents",
-                                "Layouts XML et ressources",
-                                "Rôle du fichier AndroidManifest")),
-                new Revision(5, "Base de données SQL - Jointures", "BDD", "2026-12-29", 40,
-                        Arrays.asList(
-                                "Clés primaires et clés étrangères",
-                                "INNER JOIN",
-                                "LEFT JOIN et RIGHT JOIN",
-                                "Jointures sur plusieurs tables"))));
+                exemple(1, R.string.exemple_reseaux_titre, R.string.exemple_reseaux_matiere,
+                        "2026-12-20", 45, R.array.exemple_reseaux_points),
+                exemple(2, R.string.exemple_java_titre, R.string.exemple_java_matiere,
+                        "2026-12-22", 60, R.array.exemple_java_points),
+                exemple(3, R.string.exemple_maths_titre, R.string.exemple_maths_matiere,
+                        "2026-12-24", 90, R.array.exemple_maths_points),
+                exemple(4, R.string.exemple_android_titre, R.string.exemple_android_matiere,
+                        "2026-12-26", 50, R.array.exemple_android_points),
+                exemple(5, R.string.exemple_sql_titre, R.string.exemple_sql_matiere,
+                        "2026-12-29", 40, R.array.exemple_sql_points)));
+    }
+
+    /** Crée une révision d'exemple à partir des textes de strings.xml. */
+    private Revision exemple(long id, @StringRes int titre, @StringRes int matiere,
+                             String dateLimite, int dureeMinutes, @ArrayRes int points) {
+        return new Revision(id, ressources.getString(titre), ressources.getString(matiere),
+                dateLimite, dureeMinutes, Arrays.asList(ressources.getStringArray(points)));
     }
 }

@@ -39,4 +39,52 @@
     <string name="erreur_champ_vide">Tous les champs sont requis</string>
     <string name="erreur_duree">La durée doit être supérieure à 0</string>
     <string name="action_enregistrer">Enregistrer la tâche</string>
+
+    <!-- Données d'exemple affichées au premier lancement. -->
+    <string name="matiere_favorite_defaut">Informatique (Réseaux)</string>
+
+    <string name="exemple_reseaux_titre">Chapitre 3 - Réseaux &amp; TCP/IP</string>
+    <string name="exemple_reseaux_matiere">Réseaux</string>
+    <string-array name="exemple_reseaux_points">
+        <item>Modèle OSI vs TCP/IP (4 couches)</item>
+        <item>Adressage IPv4 et masques de sous-réseau</item>
+        <item>Protocoles TCP, UDP, et poignée de main à 3 voies</item>
+        <item>Exercice pratique de routage</item>
+    </string-array>
+
+    <string name="exemple_java_titre">POO &amp; Héritage en Java</string>
+    <string name="exemple_java_matiere">Java</string>
+    <string-array name="exemple_java_points">
+        <item>Classes, objets et encapsulation</item>
+        <item>Héritage et mot-clé super</item>
+        <item>Polymorphisme et redéfinition de méthodes</item>
+        <item>Classes abstraites et interfaces</item>
+    </string-array>
+
+    <string name="exemple_maths_titre">Algèbres de Boole &amp; Matrices</string>
+    <string name="exemple_maths_matiere">Mathématiques</string>
+    <string-array name="exemple_maths_points">
+        <item>Opérateurs ET, OU, NON et tables de vérité</item>
+        <item>Lois de De Morgan et simplification</item>
+        <item>Produit de matrices</item>
+        <item>Déterminant et matrice inverse</item>
+    </string-array>
+
+    <string name="exemple_android_titre">Architecture Android &amp; Activities</string>
+    <string name="exemple_android_matiere">Mobilité</string>
+    <string-array name="exemple_android_points">
+        <item>Cycle de vie d\'une Activity</item>
+        <item>Navigation avec les Intents</item>
+        <item>Layouts XML et ressources</item>
+        <item>Rôle du fichier AndroidManifest</item>
+    </string-array>
+
+    <string name="exemple_sql_titre">Base de données SQL - Jointures</string>
+    <string name="exemple_sql_matiere">BDD</string>
+    <string-array name="exemple_sql_points">
+        <item>Clés primaires et clés étrangères</item>
+        <item>INNER JOIN</item>
+        <item>LEFT JOIN et RIGHT JOIN</item>
+        <item>Jointures sur plusieurs tables</item>
+    </string-array>
 </resources>
