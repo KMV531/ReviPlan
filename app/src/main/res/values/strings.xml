@@ -21,7 +21,7 @@
     <!-- Texte de l'appli sur la create tache page. -->
     <string name="titre_tache_page">Nouvelle tâche</string>
     <string name="titre_nouvelle_tache">Titre de la tâche</string>
-    <string name="hint_titre_nouvelle_tache">Ecriture des Tests Unitaires</string>
+    <string name="hint_titre_nouvelle_tache">Écriture de tests unitaires</string>
     <string name="nom_nouvelle_tache">Matière</string>
     <string name="hint_nom_nouvelle_tache">Java</string>
     <string name="date_nouvelle_tache">Date limite</string>
@@ -29,7 +29,8 @@
     <string name="duree_nouvelle_tache">Durée (minutes)</string>
     <string name="hint_duree_nouvelle_tache">60</string>
     <string name="description_nouvelle_tache">Description / Notes</string>
-    <string name="hint_description_nouvelle_tache">Revoir JUnit, assertions</string>
+    <string name="hint_description_nouvelle_tache">Revoir JUnit 5, assertions, tests paramétrés</string>
     <string name="erreur_champ_vide">Tous les champs sont requis</string>
+    <string name="erreur_duree">La durée doit être supérieure à 0</string>
     <string name="action_enregistrer">Enregistrer la tâche</string>
 </resources>

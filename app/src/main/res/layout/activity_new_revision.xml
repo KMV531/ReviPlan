@@ -1,95 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    tools:context=".MainActivity">
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="@string/titre_tache_page"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+    tools:context=".NewRevision">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/titre_nouvelle_tache"
-        android:textSize="28px"/>
-    <EditText
-        android:id="@+id/etTache"
+    <!-- En-tête -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:hint="@string/hint_titre_nouvelle_tache"
-        android:inputType="textCapSentences" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/nom_nouvelle_tache"
-        android:textSize="28px"/>
-    <EditText
-        android:id="@+id/etMatiere"
+        <ImageButton
+            android:id="@+id/btnRetour"
+            style="@style/Widget.ReviPlan.BoutonRetour" />
+
+        <TextView
+            style="@style/Texte.ReviPlan.TitreEcran"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="@string/titre_tache_page" />
+    </LinearLayout>
+
+    <!-- Le formulaire défile, le bouton reste visible au-dessus du clavier. -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/Texte.ReviPlan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/etTache"
+                android:text="@string/titre_nouvelle_tache" />
+
+            <EditText
+                android:id="@+id/etTache"
+                style="@style/Widget.ReviPlan.Champ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_titre_nouvelle_tache"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+            <TextView
+                style="@style/Texte.ReviPlan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:labelFor="@id/etMatiere"
+                android:text="@string/nom_nouvelle_tache" />
+
+            <EditText
+                android:id="@+id/etMatiere"
+                style="@style/Widget.ReviPlan.Champ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_nom_nouvelle_tache"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- La date se choisit dans un calendrier, pas au clavier. -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texte.ReviPlan.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/etDate"
+                        android:text="@string/date_nouvelle_tache" />
+
+                    <EditText
+                        android:id="@+id/etDate"
+                        style="@style/Widget.ReviPlan.Champ"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:hint="@string/hint_date_nouvelle_tache"
+                        android:clickable="true"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:maxLines="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texte.ReviPlan.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/etDuree"
+                        android:text="@string/duree_nouvelle_tache" />
+
+                    <EditText
+                        android:id="@+id/etDuree"
+                        style="@style/Widget.ReviPlan.Champ"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:hint="@string/hint_duree_nouvelle_tache"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:maxLength="4"
+                        android:maxLines="1" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Texte.ReviPlan.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:labelFor="@id/etDescription"
+                android:text="@string/description_nouvelle_tache" />
+
+            <EditText
+                android:id="@+id/etDescription"
+                style="@style/Widget.ReviPlan.Champ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_description_nouvelle_tache"
+                android:gravity="top|start"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minHeight="120dp"
+                android:paddingVertical="14dp" />
+
+            <TextView
+                android:id="@+id/tvErreur"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/erreur_champ_vide"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEnregistrer"
+        style="@style/Widget.ReviPlan.Bouton.Principal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:hint="@string/hint_nom_nouvelle_tache"
-        android:inputType="textCapSentences" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/date_nouvelle_tache"
-        android:textSize="28px"/>
-    <EditText
-        android:id="@+id/etDate"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:hint="@string/hint_date_nouvelle_tache"
-        android:inputType="date" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/duree_nouvelle_tache"
-        android:textSize="28px"/>
-    <EditText
-        android:id="@+id/etDuree"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:hint="@string/hint_duree_nouvelle_tache"
-        android:inputType="time" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/description_nouvelle_tache"
-        android:textSize="28px"/>
-    <EditText
-        android:id="@+id/etDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:hint="@string/hint_description_nouvelle_tache"
-        android:inputType="time" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="@string/erreur_champ_vide"
-        android:textSize="24px"
-        android:textStyle="normal"/>
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/action_enregistrer"
+        app:icon="@drawable/ic_valider" />
 </LinearLayout>
