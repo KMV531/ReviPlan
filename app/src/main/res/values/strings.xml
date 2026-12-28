@@ -4,13 +4,19 @@
     <string name="titre_home_page">ReviPlan</string>
     <string name="titre_fav_matiere">Matière favorite</string>
     <string name="titre_revision_to_come">Mes révisions à venir</string>
+    <string name="statut_a_reviser">À réviser</string>
+    <string name="action_ajouter">Ajouter une révision</string>
+    <string name="format_duree">%1$d min</string>
 
 
     <!-- Texte de l'appli sur la detail page. -->
     <string name="titre_detail_page">Détail de la révision</string>
     <string name="titre_date_limite">Date limite</string>
     <string name="titre_duree_estimee">Durée estimée</string>
-    <string name="titre_points_retenir">Points clés a réviser</string>
+    <string name="titre_points_retenir">Points clés à réviser</string>
+    <string name="action_retour">Retour</string>
+    <string name="action_definir_favorite">Définir %1$s comme matière favorite</string>
+    <string name="action_retour_liste">Retour à la liste</string>
 
     <!-- Texte de l'appli sur la create tache page. -->
     <string name="titre_tache_page">Nouvelle tâche</string>
@@ -25,4 +31,5 @@
     <string name="description_nouvelle_tache">Description / Notes</string>
     <string name="hint_description_nouvelle_tache">Revoir JUnit, assertions</string>
     <string name="erreur_champ_vide">Tous les champs sont requis</string>
+    <string name="action_enregistrer">Enregistrer la tâche</string>
 </resources>
