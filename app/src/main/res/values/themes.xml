@@ -7,6 +7,8 @@
         <item name="android:windowBackground">@color/fond</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">@color/fond</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/fond</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/texte</item>
         <item name="colorOnSurfaceVariant">@color/texte_secondaire</item>
