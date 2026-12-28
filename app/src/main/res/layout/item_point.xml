@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="15dp">
+
+    <TextView
+        android:id="@+id/tvNumero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:minWidth="18dp"
+        android:textColor="@color/texte_numero"
+        android:textSize="12sp"
+        tools:text="01" />
+
+    <TextView
+        android:id="@+id/tvPoint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:lineSpacingMultiplier="1.15"
+        android:textColor="@color/texte"
+        android:textSize="14.5sp"
+        tools:text="Modèle OSI vs TCP/IP (4 couches)" />
+</LinearLayout>
